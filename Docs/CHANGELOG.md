@@ -1,5 +1,10 @@
 # Changelog
 
+## SDK v0.1.0 Preview release
+
+- Published the source-free Windows x64 SDK ZIP and SHA-256 as a RenderingLibrary prerelease after Release build/tests. A fresh GitHub download matched the local hash.
+- The ZIP includes the ATMERA license and source commit; Microsoft DXC DLLs are obtained separately.
+
 ## Restricted use license
 
 - Added the ATMERA Proprietary Use License 1.0: unmodified use and distribution of finished end-user applications or games with integrated ATMERA runtime components require credit; standalone SDK/engine redistribution and modification require prior express written permission.
