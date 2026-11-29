@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 7 runtime repository API
+
+- Added an optional Module Framework C++ API to download a known RenderingLibrary module release over WinHTTP, verify its SHA-256 with CNG, and publish it only inside one project's Downloads directory.
+- Added a transport override for host-managed authentication and offline validation tests. `ATMERA.ModuleTool download` exercises the default runtime transport without GitHub CLI.
+
 ## SDK v0.1.1 Preview release
 
 - Published a standalone Visual Studio 2022 consumer example inside the source-free SDK ZIP. A freshly extracted ZIP built in Release|x64 and passed D3D11/D3D12 WARP pixel checks.

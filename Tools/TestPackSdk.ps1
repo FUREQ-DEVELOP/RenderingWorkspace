@@ -26,6 +26,7 @@ try {
                 'lib/ATMERA.ModuleFramework.lib', 'bin/ATMERA.D3D11.dll',
                 'bin/ATMERA.D3D12.dll', 'LICENSE',
                 'include/ATMERA/RenderABI.h', 'include/ATMERA/GraphicsContext.hpp',
+                'include/ATMERA/ModuleRepository.hpp',
                 'examples/PackagedSdk/ATMERA.PackagedSdk.sln',
                 'examples/PackagedSdk/ATMERA.PackagedSdk.vcxproj',
                 'examples/PackagedSdk/main.cpp', 'examples/PackagedSdk/README.md')) {
