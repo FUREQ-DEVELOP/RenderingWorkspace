@@ -1,5 +1,11 @@
 # Changelog
 
+## SDK v0.1.1 Preview release
+
+- Published a standalone Visual Studio 2022 consumer example inside the source-free SDK ZIP. A freshly extracted ZIP built in Release|x64 and passed D3D11/D3D12 WARP pixel checks.
+- Allowed adaptation of only the packaged example for finished applications and games while retaining restrictions on ATMERA implementation, headers, libraries, and DLLs.
+- Re-downloaded the GitHub release ZIP and SHA-256 sidecar and matched the verified local package.
+
 ## SDK v0.1.0 Preview release
 
 - Published the source-free Windows x64 SDK ZIP and SHA-256 as a RenderingLibrary prerelease after Release build/tests. A fresh GitHub download matched the local hash.
