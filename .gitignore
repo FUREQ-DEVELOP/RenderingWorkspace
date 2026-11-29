@@ -1,4 +1,5 @@
 /out/
+Samples/PackagedSdk/out/
 **/bin/
 **/obj/
 .vs/

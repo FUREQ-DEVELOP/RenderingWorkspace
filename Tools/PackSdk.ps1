@@ -33,7 +33,11 @@ try {
         @{ source = 'Docs/PUBLIC_API_SPEC.md'; target = 'docs/PUBLIC_API_SPEC.md' },
         @{ source = 'Docs/BLOOM.md'; target = 'docs/BLOOM.md' },
         @{ source = 'Docs/RENDER_GRAPH.md'; target = 'docs/RENDER_GRAPH.md' },
-        @{ source = 'Docs/PROJECT_PACKAGES.md'; target = 'docs/PROJECT_PACKAGES.md' }
+        @{ source = 'Docs/PROJECT_PACKAGES.md'; target = 'docs/PROJECT_PACKAGES.md' },
+        @{ source = 'Samples/PackagedSdk/ATMERA.PackagedSdk.sln'; target = 'examples/PackagedSdk/ATMERA.PackagedSdk.sln' },
+        @{ source = 'Samples/PackagedSdk/ATMERA.PackagedSdk.vcxproj'; target = 'examples/PackagedSdk/ATMERA.PackagedSdk.vcxproj' },
+        @{ source = 'Samples/PackagedSdk/main.cpp'; target = 'examples/PackagedSdk/main.cpp' },
+        @{ source = 'Samples/PackagedSdk/README.md'; target = 'examples/PackagedSdk/README.md' }
     )
     Get-ChildItem -LiteralPath (Join-Path $root 'SDK/Include/ATMERA') -Filter '*.h*' -File | ForEach-Object {
         $files += @{ source = "SDK/Include/ATMERA/$($_.Name)"; target = "include/ATMERA/$($_.Name)" }
