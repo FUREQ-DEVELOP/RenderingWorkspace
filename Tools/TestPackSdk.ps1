@@ -33,6 +33,10 @@ try {
         if (-not $licenseText.Contains('ATMERA (c) 2026 FUREQ-DEVELOP. Used under license.')) {
             throw 'SDK license is missing the required credit wording.'
         }
+        if (-not $licenseText.Contains('finished end-user applications or games') -or
+            -not $licenseText.Contains('standalone library, SDK, editor, game')) {
+            throw 'SDK license is missing end-user distribution or standalone redistribution terms.'
+        }
         $listed = @{}
         foreach ($file in $manifest.files) {
             if ($listed.ContainsKey($file.path)) { throw "Duplicate SDK entry: $($file.path)" }

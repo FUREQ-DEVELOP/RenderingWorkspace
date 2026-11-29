@@ -6,6 +6,6 @@ The archive contains public `SDK/Include/ATMERA` headers; `ATMERA.Graphics.lib`,
 
 Build with Visual Studio 2022 MSBuild `/restore /p:Configuration=Release /p:Platform=x64`, run `Tools/Test.ps1 -Configuration Release`, then package. The Release test script creates a temporary package and verifies the ZIP hash, required files, per-file hashes, and absence of editable implementation/build files. A local `0.1.0` archive was created and this process passed on 2026-11-29.
 
-`RenderingLibrary` remains distribution-only. The [ATMERA proprietary use license](../LICENSE) permits internal use with credit, while redistribution or modification needs prior written permission. The GitHub Release must carry that license and state the separate DXC runtime requirement.
+`RenderingLibrary` remains distribution-only. The [ATMERA proprietary use license](../LICENSE) permits distributing finished end-user applications and games using unmodified ATMERA runtime components with credit. Standalone redistribution or modification of the SDK or an engine built from it needs prior written permission. The GitHub Release must carry that license and state the separate DXC runtime requirement.
 
 Required credit: `ATMERA (c) 2026 FUREQ-DEVELOP. Used under license.` Place it in an accessible credits screen, About screen, README, or accompanying documentation as described in the license.

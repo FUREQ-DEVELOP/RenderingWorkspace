@@ -7,11 +7,13 @@ Copyright (c) 2026 FUREQ-DEVELOP. All rights reserved.
    FUREQ-DEVELOP (the "Materials"), except components identified as third-party
    materials under their own license terms.
 
-2. Limited permission to use. You may download, make copies reasonably needed
-   for installation or backup, build, link, and run unmodified Materials for
-   your own internal development and use, subject to the credit requirement
-   below. This permission does not include a right to publish or distribute
-   any Materials or a product that contains them. FUREQ-DEVELOP-authorized
+2. Limited permission to use and ship end-user products. You may download,
+   make copies reasonably needed for installation or backup, build, link, and
+   run unmodified Materials for your own development and use. You may also
+   distribute your own finished end-user applications or games built with
+   unmodified Materials, including unmodified ATMERA runtime DLLs and linked
+   ATMERA code only as an integral part of those applications or games. All
+   these permissions require the credit in section 3. FUREQ-DEVELOP-authorized
    maintainers may act under their separate authorization.
 
 3. Required credit. Every project or application that uses the Materials must
@@ -21,16 +23,17 @@ Copyright (c) 2026 FUREQ-DEVELOP. All rights reserved.
    ATMERA (c) 2026 FUREQ-DEVELOP. Used under license.
 
    Keep this license and existing copyright notices with every permitted copy.
-   If a product is distributed under separate written permission, its users
-   must be able to find the credit in the product or its accompanying materials.
+   If you distribute an application or game under section 2, its users must
+   be able to find the credit in the product or its accompanying materials.
 
 4. Restrictions. Without FUREQ-DEVELOP's prior express written permission,
    you may not modify, adapt, translate, or create derivative versions of the
    Materials; distribute, publish, sublicense, sell, rent, lend, or otherwise
-   make the Materials available to another person or entity; or distribute a
-   product that contains any of the Materials, including linked static libraries
-   or bundled DLLs. These restrictions do not limit rights that applicable law
-   makes non-waivable.
+   make the Materials available as a standalone library, SDK, editor, game
+   engine, source package, or other development product; or extract and
+   redistribute runtime components apart from a finished end-user application
+   or game permitted by section 2. These restrictions do not limit rights that
+   applicable law makes non-waivable.
 
 5. Reservation of rights. No other copyright, patent, trademark, or other
    intellectual-property rights are granted. Public availability of a

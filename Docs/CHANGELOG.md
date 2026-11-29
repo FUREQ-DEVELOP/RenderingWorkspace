@@ -2,7 +2,7 @@
 
 ## Restricted use license
 
-- Added the ATMERA Proprietary Use License 1.0: unmodified internal use requires credit; redistribution, modification, and distribution of products containing ATMERA require prior express written permission.
+- Added the ATMERA Proprietary Use License 1.0: unmodified use and distribution of finished end-user applications or games with integrated ATMERA runtime components require credit; standalone SDK/engine redistribution and modification require prior express written permission.
 - SDK packages now contain the license and source commit, and omit Microsoft DXC binaries, which have separate terms.
 
 ## Phase 8 — Local Release SDK package

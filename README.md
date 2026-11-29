@@ -39,7 +39,7 @@ ATMERA の変更可能なソース、Native、Studio、サンプル、テスト�
 
 ## ライセンス
 
-[ATMERA Proprietary Use License 1.0](LICENSE) を適用します。クレジットを表示する内部利用を許可し、再配布・改変・ATMERA を含む製品の配布には FUREQ-DEVELOP の事前の明示的な書面許可が必要です。Microsoft 製 DXC など第三者の素材には、それぞれの条件が適用されます。
+[ATMERA Proprietary Use License 1.0](LICENSE) を適用します。クレジットを表示すれば、未改変の ATMERA を使った完成済みアプリ・ゲームと、それに必要な ATMERA 実行 DLL を一体として配布できます。SDK・エンジン本体の単体再配布や改変には FUREQ-DEVELOP の事前の明示的な書面許可が必要です。Microsoft 製 DXC など第三者の素材には、それぞれの条件が適用されます。
 
 必須クレジット: `ATMERA (c) 2026 FUREQ-DEVELOP. Used under license.`
 
