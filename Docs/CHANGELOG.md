@@ -5,6 +5,7 @@
 - Published a standalone Visual Studio 2022 consumer example inside the source-free SDK ZIP. A freshly extracted ZIP built in Release|x64 and passed D3D11/D3D12 WARP pixel checks.
 - Allowed adaptation of only the packaged example for finished applications and games while retaining restrictions on ATMERA implementation, headers, libraries, and DLLs.
 - Re-downloaded the GitHub release ZIP and SHA-256 sidecar and matched the verified local package.
+- Inspected the Studio window directly: D3D11/D3D12 triangle rendering, WARP switch, pause/step, shader reload, and maximized resize all worked.
 
 ## SDK v0.1.0 Preview release
 
