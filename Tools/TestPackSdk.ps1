@@ -17,14 +17,21 @@ try {
         $reader = [IO.StreamReader]::new($manifestEntry.Open())
         try { $manifest = $reader.ReadToEnd() | ConvertFrom-Json }
         finally { $reader.Dispose() }
-        if ($manifest.version -ne $version -or $manifest.platform -ne 'win-x64') {
+        if ($manifest.version -ne $version -or $manifest.platform -ne 'win-x64' -or
+            $manifest.sourceCommit -notmatch '^[0-9a-f]{40}$') {
             throw 'SDK manifest version or platform is wrong.'
         }
         foreach ($required in @('lib/ATMERA.Graphics.lib', 'lib/ATMERA.Bloom.lib',
                 'lib/ATMERA.ModuleFramework.lib', 'bin/ATMERA.D3D11.dll',
-                'bin/ATMERA.D3D12.dll', 'bin/dxcompiler.dll', 'bin/dxil.dll',
+                'bin/ATMERA.D3D12.dll', 'LICENSE',
                 'include/ATMERA/RenderABI.h', 'include/ATMERA/GraphicsContext.hpp')) {
             if (-not $zip.GetEntry($required)) { throw "Required SDK file is missing: $required" }
+        }
+        $licenseReader = [IO.StreamReader]::new($zip.GetEntry('LICENSE').Open())
+        try { $licenseText = $licenseReader.ReadToEnd() }
+        finally { $licenseReader.Dispose() }
+        if (-not $licenseText.Contains('ATMERA (c) 2026 FUREQ-DEVELOP. Used under license.')) {
+            throw 'SDK license is missing the required credit wording.'
         }
         $listed = @{}
         foreach ($file in $manifest.files) {
@@ -43,6 +50,9 @@ try {
         if ($contents.Count -ne $listed.Count) { throw 'SDK archive contains unlisted files.' }
         if (@($contents | Where-Object { $_.FullName -match '\.(cpp|c|cs|vcxproj|csproj|sln|ps1)$' }).Count -ne 0) {
             throw 'SDK archive contains editable implementation or build files.'
+        }
+        if ($zip.GetEntry('bin/dxcompiler.dll') -or $zip.GetEntry('bin/dxil.dll')) {
+            throw 'SDK archive unexpectedly redistributes Windows SDK DXC binaries.'
         }
     } finally { $zip.Dispose() }
     Write-Host 'Release SDK archive and per-file checksums passed.'

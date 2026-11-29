@@ -1,5 +1,10 @@
 # Changelog
 
+## Restricted use license
+
+- Added the ATMERA Proprietary Use License 1.0: unmodified internal use requires credit; redistribution, modification, and distribution of products containing ATMERA require prior express written permission.
+- SDK packages now contain the license and source commit, and omit Microsoft DXC binaries, which have separate terms.
+
 ## Phase 8 — Local Release SDK package
 
 - Added `Tools/PackSdk.ps1` to assemble a Release|x64 SDK archive with public headers, required libraries/DLLs, selected docs, a file-hash manifest, and a ZIP checksum. No implementation source or build projects enter the archive.
