@@ -16,6 +16,13 @@ Copyright (c) 2026 FUREQ-DEVELOP. All rights reserved.
    these permissions require the credit in section 3. FUREQ-DEVELOP-authorized
    maintainers may act under their separate authorization.
 
+   The files under examples/PackagedSdk in an official ATMERA SDK package may
+   be copied and adapted solely to develop your own applications or games.
+   You may distribute adapted example code only as an integral part of a
+   finished end-user application or game under this section. This exception
+   does not permit modification of ATMERA headers, libraries, binaries, or
+   any other Materials.
+
 3. Required credit. Every project or application that uses the Materials must
    display the following credit in a reasonably accessible credits screen,
    About screen, README, or accompanying documentation:

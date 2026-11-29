@@ -1,5 +1,7 @@
 # External C++ integration
 
+For a consumer that uses only the distributed SDK ZIP, extract it and open `examples/PackagedSdk/ATMERA.PackagedSdk.sln` in Visual Studio 2022. Its project links the packaged `ATMERA.Graphics.lib`, copies both backend DLLs, and runs a WARP pixel check. Obtain Microsoft's `dxcompiler.dll` and `dxil.dll` separately and place them beside the built executable. See the example README and the package `LICENSE` before adapting it.
+
 Build `Native/ATMERA.ExternalConsumer.vcxproj` with Visual Studio 2022/MSBuild, or build the full `ATMERA.sln`. The standalone project builds `ATMERA.Graphics`, D3D11, and D3D12; it does not build Studio or the Module Framework. Copy `ATMERA.Graphics.lib`, the public `SDK/Include/ATMERA/GraphicsContext.hpp` and `RenderABI.h` headers, and the selected backend DLL beside the consumer executable. For Render Graph use, also include `RenderGraph.hpp` and `RenderGraphExecutor.hpp`. D3D12 also needs its DXC runtime DLLs from the Windows SDK.
 
 The sample in `Samples/ExternalConsumer/main.cpp` loads one backend by explicit DLL path, opens `GraphicsContext`, renders the same triangle either to a hidden HWND swapchain or to a renderer-owned RGBA8 texture without an HWND, and validates a center pixel. The offscreen path waits for the queue fence before reading or destroying the texture. It uses no Studio headers, internal backend headers, project manifest, or Module Framework API.
