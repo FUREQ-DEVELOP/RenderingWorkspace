@@ -29,7 +29,7 @@ Rendering-Team
 
 ATMERA の変更可能なソース、Native、Studio、サンプル、テスト、Visual Studio ソリューションはこのリポジトリで開発します。ルートの `ATMERA.sln` からまとめてビルドできます。`SDK/RenderingLibrary` は配布先リポジトリへの既存サブモジュールであり、ビルドはその内容を必要としません。完成した SDK と配布物だけを RenderingLibrary に公開します。現在の機能と未完了項目は [Roadmap](Docs/ROADMAP.md) を参照してください。ローカル配布候補の作り方は [SDK package](Docs/SDK_PACKAGE.md) に記載しています。
 
-公開済み配布物: [ATMERA SDK v0.1.0 Preview](https://github.com/FUREQ-DEVELOP/RenderingLibrary/releases/tag/v0.1.0)。
+公開済み配布物: [ATMERA SDK v0.1.1 Preview](https://github.com/FUREQ-DEVELOP/RenderingLibrary/releases/tag/v0.1.1)。
 
 ## ATMERA の確認手順
 
