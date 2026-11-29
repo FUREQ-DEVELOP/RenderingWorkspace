@@ -28,8 +28,7 @@ try {
         @{ source = 'out/vs2022/x64/Release/ATMERA.ModuleFramework.lib'; target = 'lib/ATMERA.ModuleFramework.lib' },
         @{ source = 'out/vs2022/x64/Release/ATMERA.D3D11.dll'; target = 'bin/ATMERA.D3D11.dll' },
         @{ source = 'out/vs2022/x64/Release/ATMERA.D3D12.dll'; target = 'bin/ATMERA.D3D12.dll' },
-        @{ source = 'out/vs2022/x64/Release/dxcompiler.dll'; target = 'bin/dxcompiler.dll' },
-        @{ source = 'out/vs2022/x64/Release/dxil.dll'; target = 'bin/dxil.dll' },
+        @{ source = 'LICENSE'; target = 'LICENSE' },
         @{ source = 'Docs/EXTERNAL_INTEGRATION.md'; target = 'docs/EXTERNAL_INTEGRATION.md' },
         @{ source = 'Docs/PUBLIC_API_SPEC.md'; target = 'docs/PUBLIC_API_SPEC.md' },
         @{ source = 'Docs/BLOOM.md'; target = 'docs/BLOOM.md' },
@@ -56,7 +55,11 @@ try {
         version = $Version
         platform = 'win-x64'
         sourceRepository = 'FUREQ-DEVELOP/RenderingWorkspace'
+        sourceCommit = (& git -C $root rev-parse HEAD)
         files = @($manifestFiles | Sort-Object path)
+    }
+    if ($LASTEXITCODE -ne 0 -or $manifest.sourceCommit -notmatch '^[0-9a-f]{40}$') {
+        throw 'Could not identify the Workspace source commit.'
     }
     ConvertTo-Json -InputObject $manifest -Depth 5 | Set-Content -LiteralPath (Join-Path $stage 'manifest.json') -Encoding utf8
     Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $archive
