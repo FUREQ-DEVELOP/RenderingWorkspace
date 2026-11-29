@@ -17,6 +17,6 @@
   <ItemGroup><ClCompile Include="..\Rendering\D3D12\D3D12Backend.cpp" /><ClInclude Include="..\SDK\Include\ATMERA\RenderABI.h" /></ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Target Name="CopyDxcRuntime" AfterTargets="Build">
-    <Copy SourceFiles="$(WindowsSdkDir)bin\10.0.26100.0\x64\dxcompiler.dll;$(WindowsSdkDir)bin\10.0.26100.0\x64\dxil.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(WindowsSdkDir)bin\$(WindowsTargetPlatformVersion)\x64\dxcompiler.dll;$(WindowsSdkDir)bin\$(WindowsTargetPlatformVersion)\x64\dxil.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
   </Target>
 </Project>
