@@ -49,5 +49,8 @@ foreach ($backend in @('d3d11', 'd3d12')) {
 & (Join-Path $PSScriptRoot 'TestSearchModules.ps1')
 & (Join-Path $PSScriptRoot 'TestDownloadModule.ps1')
 & (Join-Path $PSScriptRoot 'TestRepositoryInstall.ps1') -Configuration $Configuration
+if ($Configuration -eq 'Release') {
+    & (Join-Path $PSScriptRoot 'TestPackSdk.ps1')
+}
 
 Write-Host 'Native lifecycle, Studio, graphics, and external consumer tests passed.'

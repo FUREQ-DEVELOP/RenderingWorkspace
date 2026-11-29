@@ -27,7 +27,7 @@ Rendering-Team
 
 ## 開発状況
 
-ATMERA の変更可能なソース、Native、Studio、サンプル、テスト、Visual Studio ソリューションはこのリポジトリで開発します。ルートの `ATMERA.sln` からまとめてビルドできます。`SDK/RenderingLibrary` は配布先リポジトリへの既存サブモジュールであり、ビルドはその内容を必要としません。完成した SDK と配布物だけを RenderingLibrary に公開します。現在の機能と未完了項目は [Roadmap](Docs/ROADMAP.md) を参照してください。
+ATMERA の変更可能なソース、Native、Studio、サンプル、テスト、Visual Studio ソリューションはこのリポジトリで開発します。ルートの `ATMERA.sln` からまとめてビルドできます。`SDK/RenderingLibrary` は配布先リポジトリへの既存サブモジュールであり、ビルドはその内容を必要としません。完成した SDK と配布物だけを RenderingLibrary に公開します。現在の機能と未完了項目は [Roadmap](Docs/ROADMAP.md) を参照してください。ローカル配布候補の作り方は [SDK package](Docs/SDK_PACKAGE.md) に記載しています。
 
 ## ATMERA の確認手順
 

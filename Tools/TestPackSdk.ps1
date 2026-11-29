@@ -1,0 +1,52 @@
+$ErrorActionPreference = 'Stop'
+$version = '0.0.' + [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+$archive = $null
+try {
+    $archive = & (Join-Path $PSScriptRoot 'PackSdk.ps1') -Version $version
+    $expectedArchiveHash = (Get-Content -LiteralPath "$archive.sha256" -Raw).Trim()
+    $actualArchiveHash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
+    if ($actualArchiveHash -cne $expectedArchiveHash.ToUpperInvariant()) {
+        throw 'SDK archive checksum mismatch.'
+    }
+
+    Add-Type -AssemblyName System.IO.Compression
+    $zip = [IO.Compression.ZipFile]::OpenRead($archive)
+    try {
+        $manifestEntry = $zip.GetEntry('manifest.json')
+        if (-not $manifestEntry) { throw 'SDK manifest is missing.' }
+        $reader = [IO.StreamReader]::new($manifestEntry.Open())
+        try { $manifest = $reader.ReadToEnd() | ConvertFrom-Json }
+        finally { $reader.Dispose() }
+        if ($manifest.version -ne $version -or $manifest.platform -ne 'win-x64') {
+            throw 'SDK manifest version or platform is wrong.'
+        }
+        foreach ($required in @('lib/ATMERA.Graphics.lib', 'lib/ATMERA.Bloom.lib',
+                'lib/ATMERA.ModuleFramework.lib', 'bin/ATMERA.D3D11.dll',
+                'bin/ATMERA.D3D12.dll', 'bin/dxcompiler.dll', 'bin/dxil.dll',
+                'include/ATMERA/RenderABI.h', 'include/ATMERA/GraphicsContext.hpp')) {
+            if (-not $zip.GetEntry($required)) { throw "Required SDK file is missing: $required" }
+        }
+        $listed = @{}
+        foreach ($file in $manifest.files) {
+            if ($listed.ContainsKey($file.path)) { throw "Duplicate SDK entry: $($file.path)" }
+            $listed[$file.path] = $true
+            $entry = $zip.GetEntry($file.path)
+            if (-not $entry) { throw "Manifest file is missing: $($file.path)" }
+            $stream = $entry.Open()
+            try { $actual = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)) }
+            finally { $stream.Dispose() }
+            if ($actual -cne $file.sha256.ToUpperInvariant()) {
+                throw "SDK file checksum mismatch: $($file.path)"
+            }
+        }
+        $contents = @($zip.Entries | Where-Object { -not $_.FullName.EndsWith('/') -and $_.FullName -ne 'manifest.json' })
+        if ($contents.Count -ne $listed.Count) { throw 'SDK archive contains unlisted files.' }
+        if (@($contents | Where-Object { $_.FullName -match '\.(cpp|c|cs|vcxproj|csproj|sln|ps1)$' }).Count -ne 0) {
+            throw 'SDK archive contains editable implementation or build files.'
+        }
+    } finally { $zip.Dispose() }
+    Write-Host 'Release SDK archive and per-file checksums passed.'
+} finally {
+    if ($archive -and (Test-Path -LiteralPath $archive)) { Remove-Item -LiteralPath $archive }
+    if ($archive -and (Test-Path -LiteralPath "$archive.sha256")) { Remove-Item -LiteralPath "$archive.sha256" }
+}

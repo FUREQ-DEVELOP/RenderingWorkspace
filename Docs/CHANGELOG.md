@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 8 — Local Release SDK package
+
+- Added `Tools/PackSdk.ps1` to assemble a Release|x64 SDK archive with public headers, required libraries/DLLs, selected docs, a file-hash manifest, and a ZIP checksum. No implementation source or build projects enter the archive.
+- Release|x64 `ATMERA.sln` and `Tools/Test.ps1` passed. The package integrity test verifies required contents and per-file hashes. The local `0.1.0` archive has not been published.
+
 ## Phase 7 — Project-local installation from repository downloads
 
 - Added `ATMERA.ModuleTool` to the Visual Studio solution for installing and updating verified local DLLs through the existing Module Framework.
