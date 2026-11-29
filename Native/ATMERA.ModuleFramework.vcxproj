@@ -23,6 +23,7 @@
     <ClCompile Include="..\Engine\Kernel\Engine.cpp" />
     <ClCompile Include="..\Engine\PluginRuntime\DependencyResolver.cpp" />
     <ClCompile Include="..\Engine\PluginRuntime\ModuleRegistry.cpp" />
+    <ClCompile Include="..\Engine\PluginRuntime\ModuleRepository.cpp" />
     <ClCompile Include="..\Engine\PluginRuntime\PluginLoader.cpp" />
     <ClCompile Include="..\Engine\ServiceRegistry\ServiceRegistry.cpp" />
     <ClInclude Include="..\SDK\Include\ATMERA\DependencyResolver.hpp" />
@@ -32,6 +33,7 @@
     <ClInclude Include="..\SDK\Include\ATMERA\PluginABI.h" />
     <ClInclude Include="..\Engine\PluginRuntime\PluginLoader.hpp" />
     <ClInclude Include="..\SDK\Include\ATMERA\ModuleRegistry.hpp" />
+    <ClInclude Include="..\SDK\Include\ATMERA\ModuleRepository.hpp" />
     <ClInclude Include="..\SDK\Include\ATMERA\ServiceRegistry.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

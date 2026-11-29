@@ -2,6 +2,7 @@
 #include <ATMERA/Engine.hpp>
 #include <ATMERA/EventBus.hpp>
 #include <ATMERA/PluginABI.h>
+#include <ATMERA/ModuleRepository.hpp>
 #include <ATMERA/ServiceRegistry.hpp>
 #include <windows.h>
 #include <filesystem>
@@ -46,6 +47,41 @@ void test_resolver() {
     check(!atmera::DependencyResolver::resolve(specs, order, error), "Disabled dependency was accepted");
     specs[0].dependencies = {"missing"};
     check(!atmera::DependencyResolver::resolve(specs, order, error), "Missing dependency was accepted");
+}
+
+void test_repository_api(const fs::path& project_root) {
+    const auto root = project_root / "RepositoryApi";
+    fs::create_directory(root);
+    const std::vector<uint8_t> dll{1, 2, 3, 4};
+    const std::string hash = "9f64a747e1b97f131fabb6b447296c9b6f0201e79fb3c5356e6c77e89b6a806a";
+    bool bad_hash = false;
+    const atmera::ModuleAssetFetcher fetch = [&](std::string_view tag, std::string_view asset,
+        std::vector<uint8_t>& bytes, std::string&) {
+        check(tag == "module-atmera.test-v1.2.3" || tag == "module-atmera.test-v1.2.4",
+            "Repository API release tag was wrong");
+        if (asset.ends_with(".sha256")) {
+            const auto value = bad_hash ? std::string(64, '0') : hash + "\n";
+            bytes.assign(value.begin(), value.end());
+        } else bytes = dll;
+        return true;
+    };
+    fs::path downloaded;
+    std::string error;
+    check(!atmera::download_module_release(root, "../escape", "1.2.3", downloaded, error, fetch) &&
+        !fs::exists(root / "Downloads"), "Repository API accepted an unsafe module ID");
+    check(!atmera::download_module_release(root, "atmera.test", "1..3", downloaded, error, fetch) &&
+        !fs::exists(root / "Downloads"), "Repository API accepted an invalid version");
+    check(atmera::download_module_release(root, "atmera.test", "1.2.3", downloaded, error, fetch) &&
+        fs::is_regular_file(downloaded) && downloaded.parent_path() ==
+            fs::canonical(root) / "Downloads" / "atmera.test" / "1.2.3" &&
+        fs::file_size(downloaded) == dll.size(),
+        "Repository API did not publish a project-local verified DLL");
+    check(!atmera::download_module_release(root, "atmera.test", "1.2.3", downloaded, error, fetch),
+        "Repository API replaced an existing download");
+    bad_hash = true;
+    check(!atmera::download_module_release(root, "atmera.test", "1.2.4", downloaded, error, fetch) &&
+        !fs::exists(root / "Downloads" / "atmera.test" / "1.2.4") && downloaded.empty(),
+        "Repository API retained a hash-mismatched download");
 }
 
 void test_services_and_events() {
@@ -340,6 +376,8 @@ int main(int argc, char** argv) {
         test_services_and_events();
         test_runtime(first, second);
         test_project_install(first, second);
+        TestProject repository_project(first, second);
+        test_repository_api(repository_project.root);
         std::cout << "Resolver, services, events, project install/isolation, lifecycle and rollback passed\n";
         return 0;
     } catch (const std::exception& ex) {
