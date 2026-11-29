@@ -68,7 +68,7 @@ try {
         }
     } finally { $zip.Dispose() }
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
-    $msbuild = & $vswhere -latest -products '*' -requires Microsoft.Component.MSBuild -find 'MSBuild\Current\Bin\MSBuild.exe' | Select-Object -First 1
+    $msbuild = & $vswhere -latest -version '[17.0,18.0)' -products '*' -requires Microsoft.Component.MSBuild -find 'MSBuild\Current\Bin\MSBuild.exe' | Select-Object -First 1
     if (-not $msbuild) { throw 'Visual Studio 2022 MSBuild is required for the packaged SDK sample.' }
     $sampleRoot = Join-Path (Split-Path -Parent $archive) ('.' + [guid]::NewGuid().ToString('N') + '.sample-test')
     Expand-Archive -LiteralPath $archive -DestinationPath $sampleRoot
