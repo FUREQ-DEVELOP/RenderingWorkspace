@@ -59,7 +59,10 @@ void test_repository_api(const fs::path& project_root) {
         std::vector<uint8_t>& bytes, std::string&) {
         check(tag == "module-atmera.test-v1.2.3" || tag == "module-atmera.test-v1.2.4",
             "Repository API release tag was wrong");
-        if (asset.ends_with(".sha256")) {
+        if (asset == "LICENSE") {
+            const std::string license = "ATMERA test license";
+            bytes.assign(license.begin(), license.end());
+        } else if (asset.ends_with(".sha256")) {
             const auto value = bad_hash ? std::string(64, '0') : hash + "\n";
             bytes.assign(value.begin(), value.end());
         } else bytes = dll;
@@ -74,7 +77,8 @@ void test_repository_api(const fs::path& project_root) {
     check(atmera::download_module_release(root, "atmera.test", "1.2.3", downloaded, error, fetch) &&
         fs::is_regular_file(downloaded) && downloaded.parent_path() ==
             fs::canonical(root) / "Downloads" / "atmera.test" / "1.2.3" &&
-        fs::file_size(downloaded) == dll.size(),
+        fs::file_size(downloaded) == dll.size() &&
+        fs::is_regular_file(downloaded.parent_path() / "LICENSE"),
         "Repository API did not publish a project-local verified DLL");
     check(!atmera::download_module_release(root, "atmera.test", "1.2.3", downloaded, error, fetch),
         "Repository API replaced an existing download");

@@ -4,6 +4,8 @@
 
 - Added an optional Module Framework C++ API to download a known RenderingLibrary module release over WinHTTP, verify its SHA-256 with CNG, and publish it only inside one project's Downloads directory.
 - Added a transport override for host-managed authentication and offline validation tests. `ATMERA.ModuleTool download` exercises the default runtime transport without GitHub CLI.
+- Published a connection-check-only `atmera.test` module Preview. Live search, CLI download/install, and WinHTTP download/install each succeeded in separate project roots with the published SHA-256.
+- Made the release `LICENSE` a required module asset and included it beside downloaded DLLs. Debug/Release solution builds, all tests, and live downloads through both transports passed; downloaded licenses matched the Workspace copy.
 
 ## SDK v0.1.1 Preview release
 

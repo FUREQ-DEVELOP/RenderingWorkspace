@@ -17,13 +17,15 @@ function gh {
     if ($args[1] -eq 'view') {
         $version = $args[2] -replace '^module-atmera\.test-v', ''
         $name = "atmera.test-$version-win-x64.dll"
-        return (@{ tagName = $args[2]; isDraft = $false; assets = @(@{ name = $name }, @{ name = "$name.sha256" }) } | ConvertTo-Json -Depth 4 -Compress)
+        return (@{ tagName = $args[2]; isDraft = $false; assets = @(@{ name = $name }, @{ name = "$name.sha256" }, @{ name = 'LICENSE' }) } | ConvertTo-Json -Depth 4 -Compress)
     }
     if ($args[1] -eq 'download') {
         $name = $args[[array]::IndexOf($args, '--pattern') + 1]
         $directory = $args[[array]::IndexOf($args, '--dir') + 1]
         $source = if ($name -match '1\.2\.5') { $global:atmeraRepositoryWrongDll } else { $global:atmeraRepositoryTestDll }
-        if ($name.EndsWith('.sha256')) {
+        if ($name -eq 'LICENSE') {
+            [IO.File]::WriteAllText((Join-Path $directory $name), 'ATMERA test license')
+        } elseif ($name.EndsWith('.sha256')) {
             [IO.File]::WriteAllText((Join-Path $directory $name), (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash)
         } else {
             Copy-Item -LiteralPath $source -Destination (Join-Path $directory $name)

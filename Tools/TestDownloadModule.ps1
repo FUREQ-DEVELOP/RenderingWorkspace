@@ -8,13 +8,15 @@ function gh {
     if ($args[1] -eq 'view') {
         $version = $args[2] -replace '^module-atmera\.test-v', ''
         $name = "atmera.test-$version-win-x64.dll"
-        return (@{ tagName = $args[2]; isDraft = $false; assets = @(@{ name = $name }, @{ name = "$name.sha256" }) } | ConvertTo-Json -Depth 4 -Compress)
+        return (@{ tagName = $args[2]; isDraft = $false; assets = @(@{ name = $name }, @{ name = "$name.sha256" }, @{ name = 'LICENSE' }) } | ConvertTo-Json -Depth 4 -Compress)
     }
     if ($args[1] -eq 'download') {
         $name = $args[[array]::IndexOf($args, '--pattern') + 1]
         $directory = $args[[array]::IndexOf($args, '--dir') + 1]
         $bytes = [byte[]](1, 2, 3, 4)
-        if ($name.EndsWith('.sha256')) {
+        if ($name -eq 'LICENSE') {
+            [IO.File]::WriteAllText((Join-Path $directory $name), 'ATMERA test license')
+        } elseif ($name.EndsWith('.sha256')) {
             $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes))
             if ($global:atmeraTestBadHash) { $hash = '0' * 64 }
             [IO.File]::WriteAllText((Join-Path $directory $name), $hash)
@@ -29,7 +31,8 @@ function gh {
 try {
     $tool = Join-Path $PSScriptRoot 'DownloadModule.ps1'
     $downloaded = & $tool -ProjectRoot $projectRoot -ModuleId 'atmera.test' -Version '1.2.3'
-    if (-not (Test-Path -LiteralPath $downloaded -PathType Leaf)) {
+    if (-not (Test-Path -LiteralPath $downloaded -PathType Leaf) -or
+        -not (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $downloaded) 'LICENSE') -PathType Leaf)) {
         throw 'Verified DLL was not saved in the project.'
     }
     $global:atmeraTestBadHash = $true

@@ -22,7 +22,7 @@ $releaseJson = & gh release view $tag --repo $repository --json tagName,isDraft,
 if ($LASTEXITCODE -ne 0) { throw "Release $tag was not found in $repository." }
 $release = $releaseJson | ConvertFrom-Json
 if ($release.tagName -cne $tag -or $release.isDraft) { throw 'Release tag is invalid or draft.' }
-foreach ($name in @($dllName, $hashName)) {
+foreach ($name in @($dllName, $hashName, 'LICENSE')) {
     if (@($release.assets | Where-Object { $_.name -ceq $name }).Count -ne 1) {
         throw "Release asset is missing or duplicated: $name"
     }
@@ -47,7 +47,7 @@ if (Test-Path -LiteralPath $destination) { throw "Download already exists: $dest
 $stage = Join-Path $moduleDirectory ('.' + [guid]::NewGuid().ToString('N') + '.partial')
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
-    foreach ($name in @($dllName, $hashName)) {
+    foreach ($name in @($dllName, $hashName, 'LICENSE')) {
         & gh release download $tag --repo $repository --pattern $name --dir $stage
         if ($LASTEXITCODE -ne 0) { throw "Failed to download release asset: $name" }
         if (-not (Test-Path -LiteralPath (Join-Path $stage $name) -PathType Leaf)) {
