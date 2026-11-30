@@ -1,5 +1,10 @@
 # Changelog
 
+## Separate optional component distribution
+
+- Narrowed the base SDK package to Graphics, public Render ABI headers, and D3D11/D3D12 backends. Bloom and the Module Framework are built into separate optional packages with their own manifests, licenses, and SHA-256 sidecars.
+- Added project-local `DownloadComponent.ps1` for fetching only a selected component after archive and per-file verification. Release|x64 build/tests and separate external Bloom/Module Framework link checks passed. Replacement releases are pending.
+
 ## SDK v0.1.2 Preview release
 
 - Published the optional Module Framework repository API in the SDK ZIP after Release|x64 build and all tests. An external program linked the packaged public header and library.

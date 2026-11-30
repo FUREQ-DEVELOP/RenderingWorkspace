@@ -18,15 +18,14 @@ try {
         $reader = [IO.StreamReader]::new($manifestEntry.Open())
         try { $manifest = $reader.ReadToEnd() | ConvertFrom-Json }
         finally { $reader.Dispose() }
-        if ($manifest.version -ne $version -or $manifest.platform -ne 'win-x64' -or
+        if ($manifest.version -ne $version -or $manifest.component -ne 'Base' -or
+            $manifest.platform -ne 'win-x64' -or
             $manifest.sourceCommit -notmatch '^[0-9a-f]{40}$') {
             throw 'SDK manifest version or platform is wrong.'
         }
-        foreach ($required in @('lib/ATMERA.Graphics.lib', 'lib/ATMERA.Bloom.lib',
-                'lib/ATMERA.ModuleFramework.lib', 'bin/ATMERA.D3D11.dll',
+        foreach ($required in @('lib/ATMERA.Graphics.lib', 'bin/ATMERA.D3D11.dll',
                 'bin/ATMERA.D3D12.dll', 'LICENSE',
                 'include/ATMERA/RenderABI.h', 'include/ATMERA/GraphicsContext.hpp',
-                'include/ATMERA/ModuleRepository.hpp',
                 'examples/PackagedSdk/ATMERA.PackagedSdk.sln',
                 'examples/PackagedSdk/ATMERA.PackagedSdk.vcxproj',
                 'examples/PackagedSdk/main.cpp', 'examples/PackagedSdk/README.md')) {
@@ -66,6 +65,10 @@ try {
         }
         if ($zip.GetEntry('bin/dxcompiler.dll') -or $zip.GetEntry('bin/dxil.dll')) {
             throw 'SDK archive unexpectedly redistributes Windows SDK DXC binaries.'
+        }
+        foreach ($excluded in @('lib/ATMERA.Bloom.lib', 'lib/ATMERA.ModuleFramework.lib',
+                'include/ATMERA/BloomBrightPass.hpp', 'include/ATMERA/ModuleRepository.hpp')) {
+            if ($zip.GetEntry($excluded)) { throw "Optional component leaked into base SDK: $excluded" }
         }
     } finally { $zip.Dispose() }
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'

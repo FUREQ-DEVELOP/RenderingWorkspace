@@ -1,5 +1,6 @@
 param(
-    [Parameter(Mandatory)][string]$Version
+    [Parameter(Mandatory)][string]$Version,
+    [ValidateSet('Base', 'Bloom', 'ModuleFramework')][string]$Component = 'Base'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -10,7 +11,12 @@ if ($Version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$' -or $Version.Length -gt 64) {
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $release = Join-Path $root 'out/vs2022/x64/Release'
 $packageRoot = Join-Path $root 'out/packages'
-$archive = Join-Path $packageRoot "atmera-sdk-$Version-win-x64.zip"
+$packageName = switch ($Component) {
+    Base { 'atmera-sdk' }
+    Bloom { 'atmera-bloom' }
+    ModuleFramework { 'atmera-module-framework' }
+}
+$archive = Join-Path $packageRoot "$packageName-$Version-win-x64.zip"
 $checksum = "$archive.sha256"
 if (-not (Test-Path -LiteralPath $release -PathType Container)) {
     throw 'Build ATMERA.sln in Release|x64 before packaging.'
@@ -22,25 +28,44 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 $completed = $false
 
 try {
-    $files = @(
-        @{ source = 'out/vs2022/x64/Release/ATMERA.Graphics.lib'; target = 'lib/ATMERA.Graphics.lib' },
-        @{ source = 'out/vs2022/x64/Release/ATMERA.Bloom.lib'; target = 'lib/ATMERA.Bloom.lib' },
-        @{ source = 'out/vs2022/x64/Release/ATMERA.ModuleFramework.lib'; target = 'lib/ATMERA.ModuleFramework.lib' },
-        @{ source = 'out/vs2022/x64/Release/ATMERA.D3D11.dll'; target = 'bin/ATMERA.D3D11.dll' },
-        @{ source = 'out/vs2022/x64/Release/ATMERA.D3D12.dll'; target = 'bin/ATMERA.D3D12.dll' },
-        @{ source = 'LICENSE'; target = 'LICENSE' },
-        @{ source = 'Docs/EXTERNAL_INTEGRATION.md'; target = 'docs/EXTERNAL_INTEGRATION.md' },
-        @{ source = 'Docs/PUBLIC_API_SPEC.md'; target = 'docs/PUBLIC_API_SPEC.md' },
-        @{ source = 'Docs/BLOOM.md'; target = 'docs/BLOOM.md' },
-        @{ source = 'Docs/RENDER_GRAPH.md'; target = 'docs/RENDER_GRAPH.md' },
-        @{ source = 'Docs/PROJECT_PACKAGES.md'; target = 'docs/PROJECT_PACKAGES.md' },
-        @{ source = 'Samples/PackagedSdk/ATMERA.PackagedSdk.sln'; target = 'examples/PackagedSdk/ATMERA.PackagedSdk.sln' },
-        @{ source = 'Samples/PackagedSdk/ATMERA.PackagedSdk.vcxproj'; target = 'examples/PackagedSdk/ATMERA.PackagedSdk.vcxproj' },
-        @{ source = 'Samples/PackagedSdk/main.cpp'; target = 'examples/PackagedSdk/main.cpp' },
-        @{ source = 'Samples/PackagedSdk/README.md'; target = 'examples/PackagedSdk/README.md' }
-    )
-    Get-ChildItem -LiteralPath (Join-Path $root 'SDK/Include/ATMERA') -Filter '*.h*' -File | ForEach-Object {
-        $files += @{ source = "SDK/Include/ATMERA/$($_.Name)"; target = "include/ATMERA/$($_.Name)" }
+    $files = @(@{ source = 'LICENSE'; target = 'LICENSE' })
+    $headers = @()
+    switch ($Component) {
+        Base {
+            $files += @(
+                @{ source = 'out/vs2022/x64/Release/ATMERA.Graphics.lib'; target = 'lib/ATMERA.Graphics.lib' },
+                @{ source = 'out/vs2022/x64/Release/ATMERA.D3D11.dll'; target = 'bin/ATMERA.D3D11.dll' },
+                @{ source = 'out/vs2022/x64/Release/ATMERA.D3D12.dll'; target = 'bin/ATMERA.D3D12.dll' },
+                @{ source = 'Docs/EXTERNAL_INTEGRATION.md'; target = 'docs/EXTERNAL_INTEGRATION.md' },
+                @{ source = 'Docs/PUBLIC_API_SPEC.md'; target = 'docs/PUBLIC_API_SPEC.md' },
+                @{ source = 'Docs/RENDER_GRAPH.md'; target = 'docs/RENDER_GRAPH.md' },
+                @{ source = 'Samples/PackagedSdk/ATMERA.PackagedSdk.sln'; target = 'examples/PackagedSdk/ATMERA.PackagedSdk.sln' },
+                @{ source = 'Samples/PackagedSdk/ATMERA.PackagedSdk.vcxproj'; target = 'examples/PackagedSdk/ATMERA.PackagedSdk.vcxproj' },
+                @{ source = 'Samples/PackagedSdk/main.cpp'; target = 'examples/PackagedSdk/main.cpp' },
+                @{ source = 'Samples/PackagedSdk/README.md'; target = 'examples/PackagedSdk/README.md' }
+            )
+            $headers = @('RenderABI.h', 'GraphicsContext.hpp', 'RenderGraph.hpp', 'RenderGraphExecutor.hpp')
+        }
+        Bloom {
+            $files += @(
+                @{ source = 'out/vs2022/x64/Release/ATMERA.Bloom.lib'; target = 'lib/ATMERA.Bloom.lib' },
+                @{ source = 'Docs/BLOOM.md'; target = 'docs/BLOOM.md' }
+            )
+            $headers = @('BloomBrightPass.hpp', 'BloomDownsamplePass.hpp', 'BloomBlurPass.hpp', 'BloomCompositePass.hpp')
+        }
+        ModuleFramework {
+            $files += @(
+                @{ source = 'out/vs2022/x64/Release/ATMERA.ModuleFramework.lib'; target = 'lib/ATMERA.ModuleFramework.lib' },
+                @{ source = 'Docs/PROJECT_PACKAGES.md'; target = 'docs/PROJECT_PACKAGES.md' },
+                @{ source = 'Docs/ONLINE_REPOSITORY.md'; target = 'docs/ONLINE_REPOSITORY.md' },
+                @{ source = 'Docs/PLUGIN_ABI.md'; target = 'docs/PLUGIN_ABI.md' }
+            )
+            $headers = @('DependencyResolver.hpp', 'Engine.hpp', 'EventBus.hpp', 'Logger.hpp',
+                'ModuleRegistry.hpp', 'ModuleRepository.hpp', 'PluginABI.h', 'ServiceRegistry.hpp')
+        }
+    }
+    foreach ($header in $headers) {
+        $files += @{ source = "SDK/Include/ATMERA/$header"; target = "include/ATMERA/$header" }
     }
     $manifestFiles = @()
     foreach ($file in $files) {
@@ -55,7 +80,8 @@ try {
         }
     }
     $manifest = [pscustomobject]@{
-        name = 'ATMERA SDK'
+        name = $packageName
+        component = $Component
         version = $Version
         platform = 'win-x64'
         sourceRepository = 'FUREQ-DEVELOP/RenderingWorkspace'
