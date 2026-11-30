@@ -1,5 +1,10 @@
 # Changelog
 
+## SDK v0.1.4 Preview release
+
+- Published a source-free base SDK with `tools/DownloadComponent.ps1` and separate Bloom and Module Framework component releases. The base ZIP excludes both optional libraries.
+- Release|x64 `ATMERA.sln` and `Tools/Test.ps1` passed. The published v0.1.4 ZIP matched its SHA-256 sidecar, and its own downloader fetched Bloom into one project.
+
 ## Separate optional component distribution
 
 - Narrowed the base SDK package to Graphics, public Render ABI headers, and D3D11/D3D12 backends. Bloom and the Module Framework are built into separate optional packages with their own manifests, licenses, and SHA-256 sidecars.
