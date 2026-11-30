@@ -16,6 +16,7 @@ namespace {
 namespace fs = std::filesystem;
 constexpr size_t max_dll_bytes = 64 * 1024 * 1024;
 constexpr size_t max_hash_bytes = 128;
+constexpr size_t max_license_bytes = 64 * 1024;
 
 struct InternetHandle {
     HINTERNET value = nullptr;
@@ -75,7 +76,8 @@ bool github_fetch(std::string_view tag, std::string_view asset,
         error = "GitHub release asset returned HTTP " + std::to_string(status);
         return false;
     }
-    const size_t limit = asset.ends_with(".sha256") ? max_hash_bytes : max_dll_bytes;
+    const size_t limit = asset == "LICENSE" ? max_license_bytes :
+        asset.ends_with(".sha256") ? max_hash_bytes : max_dll_bytes;
     std::array<uint8_t, 64 * 1024> block{};
     bytes.clear();
     for (;;) {
@@ -145,13 +147,15 @@ bool download_module_release(const fs::path& project_root, std::string_view modu
         if (fs::exists(destination) || fs::is_symlink(destination)) {
             error = "Downloaded version already exists"; return false;
         }
-        std::vector<uint8_t> dll, sidecar;
+        std::vector<uint8_t> dll, sidecar, license;
         const auto& get = fetcher ? fetcher : ModuleAssetFetcher(github_fetch);
-        if (!get(tag, dll_name, dll, error) || !get(tag, hash_name, sidecar, error)) {
+        if (!get(tag, dll_name, dll, error) || !get(tag, hash_name, sidecar, error) ||
+            !get(tag, "LICENSE", license, error)) {
             if (error.empty()) error = "Release asset download failed";
             return false;
         }
-        if (dll.empty() || dll.size() > max_dll_bytes || sidecar.size() > max_hash_bytes) {
+        if (dll.empty() || dll.size() > max_dll_bytes || sidecar.size() > max_hash_bytes ||
+            license.empty() || license.size() > max_license_bytes) {
             error = "Release asset size is invalid"; return false;
         }
         std::string expected(sidecar.begin(), sidecar.end());
@@ -176,7 +180,8 @@ bool download_module_release(const fs::path& project_root, std::string_view modu
         }
         if (stage.empty()) { error = "Could not create download stage"; return false; }
         try {
-            if (!write_file(stage / dll_name, dll) || !write_file(stage / hash_name, sidecar)) {
+            if (!write_file(stage / dll_name, dll) || !write_file(stage / hash_name, sidecar) ||
+                !write_file(stage / "LICENSE", license)) {
                 error = "Could not write downloaded release assets";
             } else {
                 fs::rename(stage, destination);
