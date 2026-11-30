@@ -2,6 +2,8 @@
 
 ATMERA is an independent modular graphics library. Its core product is graphics: the public rendering SDK, graphics device and resources, RHI, D3D11/D3D12 backends, shaders, pipelines, render graphs, graphics modules, and GPU diagnostics. Basic rendering must work without Studio, a project manifest, or the Module Framework.
 
+The base distributed SDK contains the graphics core and backend DLLs. Optional rendering effects such as Bloom are published as separate components and obtained only when a consumer needs them. The optional Module Framework is also packaged separately. This packaging follows the existing build dependency direction; it does not make Bloom or the Module Framework a prerequisite for basic rendering.
+
 The Module Framework is a separate, optional product boundary for plugin loading, project-scoped module registration, dependency resolution, services, events, lifecycle, and future package and repository services. It must remain independent of DirectX, WPF, and game-specific types. Modules are installed and resolved within one project; there is no shared installation directory. The existing Plugin ABI v1 remains compatible during separation.
 
 ATMERA Studio is an independent WPF consumer of the public graphics SDK. It is a minimal graphics debugger with a viewport, backend selection, HLSL reload, and rendering diagnostics. It does not manage projects or assets and must not become a dependency of ATMERA graphics or the Module Framework.
