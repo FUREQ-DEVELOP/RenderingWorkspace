@@ -26,6 +26,7 @@ try {
         foreach ($required in @('lib/ATMERA.Graphics.lib', 'bin/ATMERA.D3D11.dll',
                 'bin/ATMERA.D3D12.dll', 'LICENSE',
                 'include/ATMERA/RenderABI.h', 'include/ATMERA/GraphicsContext.hpp',
+                'tools/DownloadComponent.ps1',
                 'examples/PackagedSdk/ATMERA.PackagedSdk.sln',
                 'examples/PackagedSdk/ATMERA.PackagedSdk.vcxproj',
                 'examples/PackagedSdk/main.cpp', 'examples/PackagedSdk/README.md')) {
@@ -59,7 +60,8 @@ try {
         if ($contents.Count -ne $listed.Count) { throw 'SDK archive contains unlisted files.' }
         if (@($contents | Where-Object {
             $_.FullName -match '\.(cpp|c|cs|vcxproj|csproj|sln|ps1)$' -and
-            $_.FullName -notmatch '^examples/PackagedSdk/(main\.cpp|ATMERA\.PackagedSdk\.(sln|vcxproj))$'
+            $_.FullName -notmatch '^examples/PackagedSdk/(main\.cpp|ATMERA\.PackagedSdk\.(sln|vcxproj))$' -and
+            $_.FullName -cne 'tools/DownloadComponent.ps1'
         }).Count -ne 0) {
             throw 'SDK archive contains editable implementation or build files.'
         }

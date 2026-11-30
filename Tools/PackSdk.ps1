@@ -39,6 +39,7 @@ try {
                 @{ source = 'Docs/EXTERNAL_INTEGRATION.md'; target = 'docs/EXTERNAL_INTEGRATION.md' },
                 @{ source = 'Docs/PUBLIC_API_SPEC.md'; target = 'docs/PUBLIC_API_SPEC.md' },
                 @{ source = 'Docs/RENDER_GRAPH.md'; target = 'docs/RENDER_GRAPH.md' },
+                @{ source = 'Tools/DownloadComponent.ps1'; target = 'tools/DownloadComponent.ps1' },
                 @{ source = 'Samples/PackagedSdk/ATMERA.PackagedSdk.sln'; target = 'examples/PackagedSdk/ATMERA.PackagedSdk.sln' },
                 @{ source = 'Samples/PackagedSdk/ATMERA.PackagedSdk.vcxproj'; target = 'examples/PackagedSdk/ATMERA.PackagedSdk.vcxproj' },
                 @{ source = 'Samples/PackagedSdk/main.cpp'; target = 'examples/PackagedSdk/main.cpp' },
