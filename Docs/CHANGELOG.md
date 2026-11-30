@@ -1,5 +1,10 @@
 # Changelog
 
+## SDK v0.1.2 Preview release
+
+- Published the optional Module Framework repository API in the SDK ZIP after Release|x64 build and all tests. An external program linked the packaged public header and library.
+- Re-downloaded the published ZIP and SHA-256 sidecar; both matched the verified local candidate.
+
 ## Phase 7 runtime repository API
 
 - Added an optional Module Framework C++ API to download a known RenderingLibrary module release over WinHTTP, verify its SHA-256 with CNG, and publish it only inside one project's Downloads directory.
